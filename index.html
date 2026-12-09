@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memórias do ArthurDevProMax</title>
+<link rel="icon" href="assets/perfil.png">
+<style>
+:root{--bg:#1e1f22;--card:#2b2d31;--acc:#5865f2;--txt:#dbdee1;--mut:#949ba4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,sans-serif}
+header{text-align:center;padding:32px 16px 8px}
+header img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--acc)}
+h1{margin:12px 0 4px;font-size:1.6rem}
+header p{margin:0;color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px}
+nav button{background:var(--card);color:var(--txt);border:0;border-radius:20px;padding:8px 18px;font-size:1rem;cursor:pointer}
+nav button.on{background:var(--acc);color:#fff}
+main{max-width:720px;margin:0 auto;padding:0 16px 48px}
+.msg{background:var(--card);border-radius:8px;padding:10px 14px;margin:8px 0}
+.msg b{color:#fff}.msg small{color:var(--mut);margin-left:6px}
+.vazio{color:var(--mut);text-align:center;padding:24px}
+.tchau{margin-top:24px;padding:16px;border-left:4px solid var(--acc);background:var(--card);border-radius:8px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/perfil.png" alt="Perfil">
+  <h1>Memórias do ArthurDevProMax</h1>
+  <p>Mensagens guardadas com carinho</p>
+</header>
+<nav id="abas"></nav>
+<main id="conteudo"></main>
+
+<script>
+// ===== EDITE AQUI =====
+// Cada mensagem: {autor:"Nome", data:"dd/mm/aaaa", texto:"..."}
+const DESPEDIDA = `Talvez até eu saia do Discord, se eu sair um dia guardem isso:
+
+•|eu sempre queria ter um servidor de Minecraft Java e bedrock e consegui tudo graças ao shulkerboxes.com e ele está parando , não quero que o meu servidor fique pago ent posso sumir por alguns dias e eu sempre amei todos vocês , nunca se esqueçam dos seus sonhos nem o impossível e o impossível|•
+
+@everyone`;
+
+const ABAS = {
+  "Mensagens": [],
+  "Tribunal Mine": [],
+  "DM": [],
+  "Bots": []
+};
+// ======================
+
+const nav = document.getElementById("abas"), box = document.getElementById("conteudo");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function mostrar(nome){
+  [...nav.children].forEach(b => b.classList.toggle("on", b.textContent === nome));
+  const msgs = ABAS[nome];
+  box.innerHTML =
+    (msgs.length ? msgs.map(m => `<div class="msg"><b>${esc(m.autor)}</b><small>${esc(m.data)}</small><div>${esc(m.texto)}</div></div>`).join("")
+                 : `<div class="vazio">Ainda sem mensagens aqui.</div>`) +
+    `<div class="tchau">${esc(DESPEDIDA)}</div>`;
+}
+Object.keys(ABAS).forEach(n => {
+  const b = document.createElement("button");
+  b.textContent = n; b.onclick = () => mostrar(n); nav.appendChild(b);
+});
+mostrar(Object.keys(ABAS)[0]);
+</script>
+</body>
+</html>
