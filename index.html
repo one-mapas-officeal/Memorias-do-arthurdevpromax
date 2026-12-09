@@ -34,11 +34,26 @@ main{max-width:720px;margin:0 auto;padding:0 16px 48px}
 <script>
 // ===== EDITE AQUI =====
 // Cada mensagem: {autor:"Nome", data:"dd/mm/aaaa", texto:"..."}
-const DESPEDIDA = `Talvez até eu saia do Discord, se eu sair um dia guardem isso:
+const DESPEDIDAS = {
+"Mensagens": `Talvez até eu saia do Discord, se eu sair um dia guardem isso:
 
 •|eu sempre queria ter um servidor de Minecraft Java e bedrock e consegui tudo graças ao shulkerboxes.com e ele está parando , não quero que o meu servidor fique pago ent posso sumir por alguns dias e eu sempre amei todos vocês , nunca se esqueçam dos seus sonhos nem o impossível e o impossível|•
 
-@everyone`;
+@everyone`,
+"Tribunal Mine": `Cada julgamento, cada risada e cada discussão no Tribunal Mine fizeram parte da história desse servidor.
+
+Se um dia o tribunal fechar, lembrem: o que ficou foi a amizade, não a sentença. Obrigado por cada momento. 🔨
+
+@everyone`,
+"DM": `Se você está lendo isso, é porque conversamos de verdade, no privado, sem plateia.
+
+Cada conversa aqui valeu muito pra mim. Mesmo que eu suma por um tempo, saibam que vocês foram especiais. Cuidem-se. 💜`,
+"Bots": `Cada bot que eu criei nasceu da vontade de fazer o servidor mais vivo e divertido.
+
+Se eles pararem de responder, não é bug, é só saudade. Continuem criando, programando e sonhando alto. 🤖
+
+Até a próxima!`
+};
 
 const ABAS = {
   "Mensagens": [],
@@ -57,7 +72,7 @@ function mostrar(nome){
   box.innerHTML =
     (msgs.length ? msgs.map(m => `<div class="msg"><b>${esc(m.autor)}</b><small>${esc(m.data)}</small><div>${esc(m.texto)}</div></div>`).join("")
                  : `<div class="vazio">Ainda sem mensagens aqui.</div>`) +
-    `<div class="tchau">${esc(DESPEDIDA)}</div>`;
+    `<div class="tchau">${esc(DESPEDIDAS[nome])}</div>`;
 }
 Object.keys(ABAS).forEach(n => {
   const b = document.createElement("button");
